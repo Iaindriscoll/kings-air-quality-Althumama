@@ -1,11 +1,11 @@
 {
   "stations": {
     "al_thumama": {
-      "aqi": 102
+      "aqi": 86
     },
     "mesaimeer": {
-      "aqi": 96
+      "aqi": 84
     }
   },
-  "updated": "2026-12-01T11:30:14Z"
+  "updated": "2026-12-02T09:22:35Z"
 }
