@@ -1,84 +1,48 @@
-name: Update Air Quality
-
+name: Update MECC Air Quality
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/10 * * * *"
-
+    - cron: "*/15 * * * *"
+  push:
+    paths:
+      - ".github/workflows/update-aqi.yml"
 permissions:
   contents: write
-
+concurrency:
+  group: mecc-aqi
+  cancel-in-progress: false
 jobs:
-  update-air-quality:
+  update:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Fetch both IQAir stations
-        shell: bash
+      - uses: actions/checkout@v4
+      - name: Fetch official readings
         run: |
-          set -euo pipefail
-
-          fetch_aqi () {
-            local url="$1"
-            local outfile="$2"
-
-            curl -L --fail --retry 3 --connect-timeout 20 --max-time 60               -A "Mozilla/5.0"               -H "Accept: application/json"               "$url" -o "$outfile"
-
-            jq empty "$outfile"
-
-            jq -r '
-              [
-                .current.aqius,
-                .current.pollution.aqius,
-                .data.current.aqius,
-                .data.current.pollution.aqius,
-                .aqius,
-                .aqi
-              ]
-              | map(select(. != null))
-              | .[0] // empty
-            ' "$outfile"
-          }
-
-          AL_THUMAMA=$(fetch_aqi "https://device.iqair.com/v2/6a0ea9f1c5a918895e1e73a5" "al-thumama.json")
-          MESAIMEER=$(fetch_aqi "https://device.iqair.com/v2/695cd2716a2f38ed6082fcd4" "mesaimeer.json")
-
-          for value in "$AL_THUMAMA" "$MESAIMEER"; do
-            if [[ -z "$value" || ! "$value" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
-              echo "A station returned an invalid AQI value."
-              exit 1
-            fi
-          done
-
-          AL_THUMAMA=$(printf "%.0f" "$AL_THUMAMA")
-          MESAIMEER=$(printf "%.0f" "$MESAIMEER")
-          UPDATED=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-
-          jq -n             --argjson al_thumama "$AL_THUMAMA"             --argjson mesaimeer "$MESAIMEER"             --arg updated "$UPDATED"             '{
-              stations: {
-                al_thumama: {aqi: $al_thumama},
-                mesaimeer: {aqi: $mesaimeer}
-              },
-              updated: $updated
-            }' > data.json
-
-          echo "Al Thumama AQI: $AL_THUMAMA"
-          echo "Mesaimeer AQI: $MESAIMEER"
-
-      - name: Commit updated AQI
-        shell: bash
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 60 -H "Accept: application/json" -A "Mozilla/5.0" "https://aqp.mecc.gov.qa/aq_dash/api/stations/with/aqi/values/" -o /tmp/mecc.json
+          python - <<'PY'
+          import json, math
+          raw = json.load(open('/tmp/mecc.json'))
+          stations = []
+          for s in raw:
+              readings = []
+              for station in s['stations']:
+                  for p in station['parameters']:
+                      r = p.get('latest_reading') or {}
+                      v = r.get('value')
+                      if p.get('param_type') == 'aq_index' and isinstance(v, (int,float)) and math.isfinite(v) and v >= 0 and r.get('timestamp'):
+                          readings.append(dict(code=p['parameter']['code'], value=v, timestamp=r['timestamp'], status=r.get('level_translate'), color=r.get('color')))
+              if readings:
+                  latest = max(r['timestamp'] for r in readings)
+                  current = [r for r in readings if r['timestamp'] == latest]
+                  peak = max(current, key=lambda r:r['value'])
+                  stations.append(dict(id=s['id'], name=s['name_translate'], latitude=s['latitude'], longitude=s['longitude'], peak=peak, readings=current))
+          if not any(s['id']==6 for s in stations):
+              raise ValueError('Doha station unavailable')
+          json.dump(dict(source='MECC', stations=stations), open('data.json','w'), indent=2)
+          PY
+      - name: Publish readings
         run: |
-          set -euo pipefail
           git config user.name "AQI Updater"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-
-          if git diff --cached --quiet; then
-            echo "No data change to commit."
-            exit 0
-          fi
-
-          git commit -m "Update live campus AQI readings"
-          git push
+          git diff --cached --quiet || (git commit -m "Update MECC readings" && git push)
