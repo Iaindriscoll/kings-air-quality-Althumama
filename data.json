@@ -1,11 +1,461 @@
 {
-  "stations": {
-    "al_thumama": {
-      "aqi": 86
+  "source": "MECC",
+  "stations": [
+    {
+      "id": 3,
+      "name": "\u0627\u0644\u0636\u0639\u0627\u064a\u0646",
+      "latitude": 25.521017,
+      "longitude": 51.470679,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 53.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u0637\u0628\u064a\u0639\u064a",
+        "color": "#CCFF33"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 5.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 11.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 5.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 11.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 53.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u0637\u0628\u064a\u0639\u064a",
+          "color": "#CCFF33"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 36.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
     },
-    "mesaimeer": {
-      "aqi": 84
+    {
+      "id": 6,
+      "name": "\u0627\u0644\u062f\u0648\u062d\u0629",
+      "latitude": 25.274765,
+      "longitude": 51.524866,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 45.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u062c\u064a\u062f",
+        "color": "#0BC15A"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 7.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 17.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 2.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 16.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 45.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 38.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "\u0627\u0644\u062e\u0648\u0631",
+      "latitude": 25.768784,
+      "longitude": 51.357504,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 49.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u062c\u064a\u062f",
+        "color": "#0BC15A"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 8.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 14.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 4.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 18.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 49.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 40.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "\u0627\u0644\u0631\u064a\u0627\u0646",
+      "latitude": 25.065926,
+      "longitude": 51.14392,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 52.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u0637\u0628\u064a\u0639\u064a",
+        "color": "#CCFF33"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 9.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 10.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 2.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 21.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 52.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u0637\u0628\u064a\u0639\u064a",
+          "color": "#CCFF33"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 48.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "\u0627\u0644\u0634\u0645\u0627\u0644",
+      "latitude": 26.030679,
+      "longitude": 51.203639,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 55.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u0637\u0628\u064a\u0639\u064a",
+        "color": "#CCFF33"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 4.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 18.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 1.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 9.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 55.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u0637\u0628\u064a\u0639\u064a",
+          "color": "#CCFF33"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 37.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "\u0627\u0644\u0634\u064a\u062d\u0627\u0646\u064a\u0629",
+      "latitude": 25.380584,
+      "longitude": 50.979338,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 53.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u0637\u0628\u064a\u0639\u064a",
+        "color": "#CCFF33"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 3.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 13.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 3.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 7.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 53.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u0637\u0628\u064a\u0639\u064a",
+          "color": "#CCFF33"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 39.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "\u0623\u0645 \u0635\u0644\u0627\u0644",
+      "latitude": 25.528617,
+      "longitude": 51.280453,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 54.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u0637\u0628\u064a\u0639\u064a",
+        "color": "#CCFF33"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 6.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 17.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 3.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 15.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 54.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u0637\u0628\u064a\u0639\u064a",
+          "color": "#CCFF33"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 50.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "\u0627\u0644\u0648\u0643\u0631\u0629",
+      "latitude": 24.921052,
+      "longitude": 51.404027,
+      "peak": {
+        "code": "pm10_aqi",
+        "value": 61.0,
+        "timestamp": "2026-12-03T05:00:00Z",
+        "status": "\u0637\u0628\u064a\u0639\u064a",
+        "color": "#CCFF33"
+      },
+      "readings": [
+        {
+          "code": "o3_aqi",
+          "value": 5.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "co_aqi",
+          "value": 12.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "so2_aqi",
+          "value": 2.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "no2_aqi",
+          "value": 12.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        },
+        {
+          "code": "pm10_aqi",
+          "value": 61.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u0637\u0628\u064a\u0639\u064a",
+          "color": "#CCFF33"
+        },
+        {
+          "code": "pm2_5_aqi",
+          "value": 39.0,
+          "timestamp": "2026-12-03T05:00:00Z",
+          "status": "\u062c\u064a\u062f",
+          "color": "#0BC15A"
+        }
+      ]
     }
-  },
-  "updated": "2026-12-02T09:22:35Z"
+  ]
 }
