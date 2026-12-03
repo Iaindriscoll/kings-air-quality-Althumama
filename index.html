@@ -16,32 +16,35 @@
 .time{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 10px}.clock{font-size:22px;color:#666}.time-label{font-size:10px;color:#666}.time-value{font-size:11px;font-weight:700;margin-top:2px;white-space:nowrap}
 @media(max-width:720px){.bar{grid-template-columns:1fr 1fr}.brand{grid-column:1/-1;min-height:70px}.station{border-top:1px solid #eee}.station:nth-of-type(3){border-right:0}.time{grid-column:1/-1;border-top:1px solid #eee;min-height:55px}.brand-title{font-size:15px}.brand-school{font-size:9px}}
 @media(max-width:450px){.station{padding:10px;gap:8px}.dot{width:42px;height:42px;flex-basis:42px}.campus{font-size:13px}.aqi{font-size:23px}.status{font-size:13px}}
-.bar{grid-template-columns:155px minmax(0,1fr) 220px}.station{min-width:0}.reading{white-space:normal}.campus{white-space:normal}.time-value{white-space:normal}.status{color:#222}.source{font-size:10px;color:#555;margin-top:3px}@media(max-width:720px){.bar{height:auto;min-height:92px;grid-template-columns:1fr}.brand{min-height:44px}.station{border-right:0}.time{min-height:40px;justify-content:flex-start}}.station{justify-content:center;text-align:center}.reading{justify-content:center}</style>
+.bar{grid-template-columns:155px minmax(0,1fr) 220px}.station{min-width:0}.reading{white-space:normal}.campus{white-space:normal}.time-value{white-space:normal}.status{color:#222}.source{font-size:10px;color:#555;margin-top:3px}@media(max-width:720px){.bar{height:auto;min-height:92px;grid-template-columns:1fr}.brand{min-height:44px}.station{border-right:0}.time{min-height:40px;justify-content:flex-start}}.station{justify-content:center;text-align:center}.reading{justify-content:center}.bar{grid-template-columns:155px repeat(3,minmax(0,1fr)) 155px}.station{gap:6px;padding:6px}.dot{width:24px;height:24px;flex-basis:24px}.status{font-size:12px}.source{font-size:10px}.average{background:#f9f6f1}@media(max-width:720px){.bar{grid-template-columns:repeat(3,minmax(0,1fr))}.station{flex-direction:column}.time{justify-content:center}.dot{width:20px;height:20px;flex-basis:20px}.campus{font-size:11px}.reading{flex-wrap:wrap}}</style>
 </head><body>
 <div class="wrap"><div class="bar">
 <div class="brand"><div class="brand-title">AIR QUALITY</div><div class="brand-line"></div><div class="brand-school">KING'S COLLEGE DOHA</div></div>
-<div class="station"><div class="dot" id="dot"></div><div><div class="campus">MECC Doha monitoring station</div><div class="reading"><span class="aqi" id="aqi">--</span><span class="status" id="status">Awaiting data</span></div><div class="source" id="source">Highest pollutant AQI · Regional reading, not campus measurement</div></div></div>
-<div class="time"><div class="clock">◷</div><div><div class="time-label">Measured (Doha time)</div><div class="time-value" id="updated">Checking…</div></div></div></div></div>
+<div class="station "><div class="dot" id="doha-dot"></div><div><div class="campus">MECC Doha</div><div class="reading"><span class="aqi" id="doha-aqi">--</span><span class="status" id="doha-status">Awaiting data</span></div><div class="source" id="doha-source">Highest pollutant AQI</div></div></div>
+<div class="station "><div class="dot" id="rayyan-dot"></div><div><div class="campus">MECC Al Rayyan</div><div class="reading"><span class="aqi" id="rayyan-aqi">--</span><span class="status" id="rayyan-status">Awaiting data</span></div><div class="source" id="rayyan-source">Highest pollutant AQI</div></div></div>
+<div class="station average"><div class="dot" id="avg-dot"></div><div><div class="campus">Regional average</div><div class="reading"><span class="aqi" id="avg-aqi">--</span><span class="status" id="avg-status">Awaiting data</span></div><div class="source" id="avg-source">Mean of both stations</div></div></div><div class="time"><div class="clock">◷</div><div><div class="time-label">Measured (Doha time)</div><div class="time-value" id="updated">Checking…</div></div></div></div></div>
 <script>
 const el=id=>document.getElementById(id);
-async function load(){
- try{
- const response=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});
- if(!response.ok)throw Error();
- const data=await response.json();
- if(data.source!=='MECC'||!Array.isArray(data.stations))throw Error();
- const station=data.stations.find(s=>s.id===6);
- const p=station.peak;
- const t=new Date(p.timestamp);
- if(!Number.isFinite(p.value)||!Number.isFinite(t.getTime()))throw Error();
- const age=Date.now()-t.getTime();
- el('updated').textContent=t.toLocaleString('en-GB',{timeZone:'Asia/Qatar',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
- if(age>7200000||age< -300000){el('aqi').textContent='--';el('status').textContent='Stale data';el('dot').style.background='#ddd';return;}
- el('aqi').textContent=Math.round(p.value);
- el('status').textContent=p.status||'Unclassified';
- el('dot').style.background=/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#ddd';
- el('source').textContent='Highest pollutant AQI · '+p.code.replace('_aqi','').toUpperCase()+' · Regional reading';
- }catch(e){el('aqi').textContent='--';el('status').textContent='Data unavailable';el('dot').style.background='#ddd';el('updated').textContent='Awaiting MECC feed';}
+const fmt=t=>new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Qatar',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+function show(id,value,status,color){el(id+'-aqi').textContent=value;el(id+'-status').textContent=status;el(id+'-dot').style.background=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#ddd'}
+function station(data,id,key){
+ const p=data.stations.find(s=>s.id===id)?.peak;
+ if(!p||!Number.isFinite(p.value)||!Number.isFinite(Date.parse(p.timestamp))){show(key,'--','Unavailable');return null}
+ const age=Date.now()-Date.parse(p.timestamp);
+ if(age>7200000||age< -300000){show(key,'--','Stale data');return null}
+ const labels={'#0BC15A':'Good','#CCFF33':'Normal'};
+ show(key,p.value,labels[(p.color||'').toUpperCase()]||p.status||'Unclassified',p.color);
+ el(key+'-source').textContent=p.code.replace('_aqi','').toUpperCase()+' · '+fmt(p.timestamp);
+ return p;
 }
+async function load(){try{
+ const r=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();
+ const d=await r.json();if(d.source!=='MECC'||!Array.isArray(d.stations))throw Error();
+ const a=station(d,6,'doha'),b=station(d,8,'rayyan');
+ if(a&&b&&Date.parse(a.timestamp)===Date.parse(b.timestamp)){
+ show('avg',Number(((a.value+b.value)/2).toFixed(1)),'','');
+ el('updated').textContent=fmt(a.timestamp);
+ }else{show('avg','--','Unavailable');el('updated').textContent='See station times';}
+ }catch(e){for(const k of ['doha','rayyan','avg'])show(k,'--','Unavailable');el('updated').textContent='Awaiting MECC feed';}}
 load();setInterval(load,60000);
 </script></body></html>
