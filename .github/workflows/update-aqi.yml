@@ -18,7 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch official readings
         run: |
-          curl --fail --location --retry 3 --connect-timeout 20 --max-time 60 -H "Accept: application/json" -A "Mozilla/5.0" "https://aqp.mecc.gov.qa/aq_dash/api/stations/with/aqi/values/" -o /tmp/mecc.json
+          curl --fail --location --retry 3 --max-time 60 "https://cacerts.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1.crt.pem" -o /tmp/mecc-intermediate.pem
+          openssl verify -CAfile /etc/ssl/certs/ca-certificates.crt /tmp/mecc-intermediate.pem
+          cat /etc/ssl/certs/ca-certificates.crt /tmp/mecc-intermediate.pem > /tmp/mecc-ca.pem
+          curl --cacert /tmp/mecc-ca.pem --fail --location --retry 3 --connect-timeout 20 --max-time 60 -H "Accept: application/json" -A "Mozilla/5.0" "https://aqp.mecc.gov.qa/aq_dash/api/stations/with/aqi/values/" -o /tmp/mecc.json
           python - <<'PY'
           import json, math
           raw = json.load(open('/tmp/mecc.json'))
