@@ -31,9 +31,9 @@ function station(data,id,key){
  const p=data.stations.find(s=>s.id===id)?.peak;
  if(!p||!Number.isFinite(p.value)||!Number.isFinite(Date.parse(p.timestamp))){show(key,'--','Unavailable');return null}
  const age=Date.now()-Date.parse(p.timestamp);
- if(age>7200000||age< -300000){show(key,'--','Stale data');return null}
+ if(age< -300000){show(key,'--','Invalid time');return null}
  const labels={'#0BC15A':'Good','#CCFF33':'Normal'};
- show(key,p.value,labels[(p.color||'').toUpperCase()]||p.status||'Unclassified',p.color);
+ show(key,p.value,age>7200000?'Stale data':(labels[(p.color||'').toUpperCase()]||p.status||'Unclassified'),age>7200000?'#aaa':p.color);
  el(key+'-source').textContent=p.code.replace('_aqi','').toUpperCase()+' · '+fmt(p.timestamp);
  return p;
 }
@@ -42,7 +42,7 @@ async function load(){try{
  const d=await r.json();if(d.source!=='MECC'||!Array.isArray(d.stations))throw Error();
  const a=station(d,6,'doha'),b=station(d,8,'rayyan');
  if(a&&b&&Date.parse(a.timestamp)===Date.parse(b.timestamp)){
- show('avg',Number(((a.value+b.value)/2).toFixed(1)),'','');
+ show('avg',Number(((a.value+b.value)/2).toFixed(1)),Date.now()-Date.parse(a.timestamp)>7200000?'Stale data':'','');
  el('updated').textContent=fmt(a.timestamp);
  }else{show('avg','--','Unavailable');el('updated').textContent='See station times';}
  }catch(e){for(const k of ['doha','rayyan','avg'])show(k,'--','Unavailable');el('updated').textContent='Awaiting MECC feed';}}
